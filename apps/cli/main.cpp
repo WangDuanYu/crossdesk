@@ -1080,7 +1080,7 @@ Explicit --fps keeps a fixed preview request. Kitty transport fallback keeps the
 Preview requests above 15 use the negotiated interactive 30 FPS stream; lower requests use 1/8/15 FPS.
 bridge: private NDJSON v1, default 8 FPS, credentials on a separate inherited descriptor.
 agent: crossdesk-automation/1, structured actions and PNG screenshots; no terminal required.
-No IP direct connection, audio playback, clipboard or file transfer support.
+Terminal view and bridge use ID connection; the agent protocol also supports LAN IP direct (connect_direct) and automation clipboard/file transfers.
 )";
 } // namespace
 int main(int argc, char **argv) {
@@ -1097,6 +1097,7 @@ int main(int argc, char **argv) {
         throw std::invalid_argument("doctor accepts only --json");
       auto v = Size();
       json d = {{"version", 1},
+                {"cli_version", CROSSDESK_CLI_VERSION},
                 {"platform", Platform()},
                 {"stdin_tty", IsTty(0)},
                 {"stdout_tty", IsTty(1)},

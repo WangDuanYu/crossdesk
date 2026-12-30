@@ -194,7 +194,7 @@ cd crossdesk
   <img src="images/desktop-deskhub-zh.png" width="960" alt="DeskHub 桌面墙：六台设备的远程画面与管理工具栏" />
 </p>
 
-群控会向所有已连接设备发送输入；关闭桌面墙会断开全部远程连接。操作范围与详细用法见 [桌面墙使用指南](USER_GUIDE.md#deskhub)。
+群控会向所有已连接设备发送输入。关闭桌面墙时，独立远控窗口保持连接，仅在桌面墙中使用的设备会断开。操作范围与详细用法见 [桌面墙使用指南](USER_GUIDE.md#deskhub)。
 
 <a id="双栏文件传输"></a>
 
@@ -287,7 +287,7 @@ crossdesk-cli 123456789 --renderer ansi
 crossdesk-cli 123456789 --renderer kitty
 ```
 
-CLI 通过设备 ID 连接，暂不提供 IP 直连、音频播放、文件传输或剪贴板同步，也不支持连接开启可信设备限制的电脑。被控电脑需要运行 CrossDesk 并有可用的桌面。自托管用户需要使用支持 CLI 连接的服务端。
+终端视图和 `bridge` 通过设备 ID 连接，暂不提供音频播放、文件传输或剪贴板同步，也不支持需要可信设备配对的连接。原生 `agent` 和 MCP 还支持局域网或 VPN 内的 IP 直连。被控电脑需要运行 CrossDesk 并有可用的桌面。自托管用户需要使用支持 CLI 连接的服务端。
 
 [完整 CLI 指南](../apps/cli/README.md) · [参数、Pi 扩展与自行构建](../apps/cli/docs/terminal-client.md) · [安装故障排查](../apps/cli/docs/npm-distribution.md)
 
@@ -306,7 +306,7 @@ CLI 通过设备 ID 连接，暂不提供 IP 直连、音频播放、文件传�
 | Codex 桌面版 | [Codex 安装指南](../apps/mcp/README.md#install-codex)：注册 MCP，无需额外插件 | Agent 打开右侧内置浏览器 |
 | DeepSeek Harness 桌面版（DSH） | [DSH 安装指南](../apps/mcp/README.md#install-dsh)：只安装一个对应平台的 MCP 插件包，自动注册服务 | 插件自动打开当前对话侧栏 |
 
-1. [下载与你的本机对应的平台安装包](../apps/mcp/README.md#install-package)，再按上表完成安装。
+1. Codex 用户在固定目录运行 `npm install @chunkdash/crossdesk-mcp`，再按[安装指南](../apps/mcp/README.md#install-codex)自检和注册。npm 会通过可选依赖安装原生 CLI。DSH 用户请下载[平台插件包](../apps/mcp/README.md#install-package)。
 2. 让 Agent 打开 CrossDesk，在监看面板选择设备、输入连接密码，并选择仅查看或允许控制。密码在本地面板中输入；保存密码与允许以后自动连接分别设置。
 3. Agent 通过截图、键鼠和结构化桌面工具执行任务；用户可实时监看、暂停 Agent、人工接管或断开连接。
 
@@ -328,7 +328,7 @@ claude plugin marketplace add kunkundi/crossdesk
 claude plugin install crossdesk@crossdesk
 ```
 
-手动安装时，将[插件技能目录](../plugins/crossdesk/skills/)下的四个文件夹复制到 Agent 的技能目录。如需由 Agent 操作远程电脑，请另行安装对应平台的 MCP 包并注册 Node 入口。[MCP 配置说明](../plugins/crossdesk/skills/crossdesk-mcp/SKILL.md#install-packages)
+手动安装时，将[插件技能目录](../plugins/crossdesk/skills/)下的四个文件夹复制到 Agent 的技能目录。如需由 Agent 操作远程电脑，请另行安装 `@chunkdash/crossdesk-mcp` 并注册 Node 入口。[MCP 配置说明](../plugins/crossdesk/skills/crossdesk-mcp/SKILL.md#install-packages)
 
 <a id="mobile"></a>
 
